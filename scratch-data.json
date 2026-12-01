@@ -1,5 +1,65 @@
 [
     {
+        "id": "3ce02f5d017a4910a575650191b90550",
+        "name": "錢包滿滿",
+        "price": 100,
+        "totalIssued": 6120000,
+        "unsoldRate": 0.35,
+        "prizes": [
+            {
+                "name": "頭獎",
+                "amount": 300000,
+                "totalCount": 5,
+                "claimedCount": 0,
+                "isTracked": true
+            },
+            {
+                "name": "二獎",
+                "amount": 10000,
+                "totalCount": 30600,
+                "claimedCount": 0,
+                "isTracked": true
+            },
+            {
+                "name": "普獎",
+                "amount": 100,
+                "totalCount": 1836000,
+                "claimedCount": 0,
+                "isTracked": false
+            }
+        ]
+    },
+    {
+        "id": "2c5774af744b4564ab4fb9c820dc8845",
+        "name": "財氣旺旺旺",
+        "price": 200,
+        "totalIssued": 6120000,
+        "unsoldRate": 0.35,
+        "prizes": [
+            {
+                "name": "頭獎",
+                "amount": 2000000,
+                "totalCount": 5,
+                "claimedCount": 0,
+                "isTracked": true
+            },
+            {
+                "name": "二獎",
+                "amount": 20000,
+                "totalCount": 30600,
+                "claimedCount": 0,
+                "isTracked": true
+            },
+            {
+                "name": "普獎",
+                "amount": 200,
+                "totalCount": 1836000,
+                "claimedCount": 0,
+                "isTracked": false
+            }
+        ]
+    },
+    {
         "id": "04829469e2554e71b2f9e3951d221925",
         "name": "金鑽派對",
         "price": 200,
@@ -534,66 +594,6 @@
                 "name": "普獎",
                 "amount": 200,
                 "totalCount": 1377000,
-                "claimedCount": 0,
-                "isTracked": false
-            }
-        ]
-    },
-    {
-        "id": "6a26038fbdd3449f93d6cef10f2eb83a",
-        "name": "無敵777",
-        "price": 300,
-        "totalIssued": 6616400,
-        "unsoldRate": 0.35,
-        "prizes": [
-            {
-                "name": "頭獎",
-                "amount": 3000000,
-                "totalCount": 5,
-                "claimedCount": 0,
-                "isTracked": true
-            },
-            {
-                "name": "二獎",
-                "amount": 30000,
-                "totalCount": 33082,
-                "claimedCount": 0,
-                "isTracked": true
-            },
-            {
-                "name": "普獎",
-                "amount": 300,
-                "totalCount": 1984920,
-                "claimedCount": 0,
-                "isTracked": false
-            }
-        ]
-    },
-    {
-        "id": "aefd15760e4f4b67a3446f292b6b21e4",
-        "name": "嗨刮123",
-        "price": 100,
-        "totalIssued": 4080000,
-        "unsoldRate": 0.35,
-        "prizes": [
-            {
-                "name": "頭獎",
-                "amount": 300000,
-                "totalCount": 4,
-                "claimedCount": 0,
-                "isTracked": true
-            },
-            {
-                "name": "二獎",
-                "amount": 10000,
-                "totalCount": 20400,
-                "claimedCount": 0,
-                "isTracked": true
-            },
-            {
-                "name": "普獎",
-                "amount": 100,
-                "totalCount": 1224000,
                 "claimedCount": 0,
                 "isTracked": false
             }
