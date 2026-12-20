@@ -1,0 +1,15 @@
+.agents/
+.git/
+node_modules/
+dist/
+build/
+vendor/
+image/
+video/
+fonts/
+*.min.*
+*.map
+
+data/local.js
+data/*.json
+data/history/

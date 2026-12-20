@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <!-- 01. 網站設定及資料載入 -->
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>關於雷達｜刮刮樂雷達</title>
+    <link
+      rel="stylesheet"
+      href="css/site.css"
+    />
+    <script
+      defer
+      src="data/local.js"
+    ></script>
+    <script
+      defer
+      src="js/app.js"
+    ></script>
+  </head>
+  <body data-page="about">
+    <!-- 02. 品牌與共用導覽 -->
+    <header>
+      <div class="bar">
+        <a
+          class="logo"
+          href="index.html"
+        >
+          <i data-icon="radar"></i>
+          刮刮樂雷達
+        </a>
+        <nav>
+          <a href="index.html">首頁</a>
+          <a href="ranking.html">機率排行</a>
+          <a href="lottery.html">彩券圖鑑</a>
+          <a href="compare.html">彩券比較</a>
+          <a href="fortune.html">幸運配對</a>
+          <a href="report.html">本月報告</a>
+        </nav>
+        <div class="tools">
+          <a
+            href="favorites.html"
+            aria-label="我的收藏"
+            title="我的收藏"
+          >
+            <i data-icon="heart"></i>
+          </a>
+          <button
+            id="theme"
+            aria-label="切換明暗主題"
+          ></button>
+          <button
+            id="menu"
+            aria-label="更多頁面"
+            aria-expanded="false"
+          >
+            <i data-icon="menu"></i>
+          </button>
+        </div>
+        <div
+          id="more"
+          hidden
+        >
+          <a href="index.html">首頁</a>
+          <a href="ranking.html">機率排行</a>
+          <a href="lottery.html">彩券圖鑑</a>
+          <a href="compare.html">彩券比較</a>
+          <a href="fortune.html">幸運配對</a>
+          <a href="report.html">本月報告</a>
+          <a href="calculator.html">機率試算</a>
+          <a href="history.html">歷史數據</a>
+          <a href="favorites.html">我的收藏</a>
+          <a href="about.html">關於雷達</a>
+        </div>
+      </div>
+    </header>
+    <main>
+      <!-- 03. 關於雷達，動態內容見 js/app.js 的 render() -->
+      <a
+        class="back"
+        href="index.html"
+      >
+        ← 首頁
+      </a>
+      <h1>關於雷達</h1>
+      <section class="panel prose">
+        <h2>資料來源與算法</h2>
+        <p>
+          本網站為獨立分析工具，與台灣彩券無隸屬關係。使用台彩公開發行紀錄、遊戲清單及每期上市公告。每天核對異動，每月保存一份最新快照。
+        </p>
+        <details open>
+          <summary>頭獎機率如何計算？</summary>
+          最高獎項張數 ÷
+          發行總張數。分母以最接近的整數顯示，實際排名採原始比值。未兌領可能包含已售票，無法估計在售庫存的即時勝率。
+        </details>
+        <details>
+          <summary>中獎、回本和獲利有何不同？</summary>
+          中獎包含所有獎金；回本指獎金至少等於票價；獲利指超過票價。三者皆以符合條件的票數除以總發行量。
+        </details>
+        <details>
+          <summary>返還率與期望值怎麼讀？</summary>
+          返還率為發行總獎金除以總票面金額。單張期望損益是每張平均獎金減票價。只計現金獎項，均為稅前，不代表個人結果。缺少完整資料時不推算。
+        </details>
+        <details>
+          <summary>怎麼判斷是否在售？</summary>
+          依抓取時官方清單和公告日期篩選。是否有現貨仍以通路為準。下市與兌獎當日請自行確認截止時間。
+        </details>
+        <details>
+          <summary>配對會讓我更容易中獎嗎？</summary>
+          不會。生日、心情與分享卡均供娛樂。不要借貸或追損，未滿十八歲不得購買或兌領彩券。
+        </details>
+        <p>
+          <a href="https://www.taiwanlottery.com/instant/games/">台彩遊戲列表 ↗</a>
+          　
+          <a href="https://www.taiwanlottery.com/instant/history/">歷史銷售資訊 ↗</a>
+        </p>
+      </section>
+    </main>
+    <!-- 05. 資料說明與頁尾 -->
+    <footer>
+      <div>
+        <span id="updated"></span>
+        　
+        <a href="about.html">資料來源與計算方式</a>
+      </div>
+      發行時機率，並非即時庫存預測。未滿 18 歲不得購買或兌領彩券，請理性娛樂。
+    </footer>
+    <div class="dock">
+      <a href="index.html">
+        <i data-icon="radar"></i>
+        首頁
+      </a>
+      <a href="ranking.html">
+        <i data-icon="chart"></i>
+        排行
+      </a>
+      <a href="lottery.html">
+        <i data-icon="grid"></i>
+        圖鑑
+      </a>
+      <a href="compare.html">
+        <i data-icon="compare"></i>
+        比較
+      </a>
+      <a href="fortune.html">
+        <i data-icon="star"></i>
+        配對
+      </a>
+    </div>
+    <div
+      role="status"
+      id="toast"
+    ></div>
+  </body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <!-- 01. 網站設定及資料載入 -->
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>彩券比較｜刮刮樂雷達</title>
+    <link
+      rel="stylesheet"
+      href="css/site.css"
+    />
+    <script
+      defer
+      src="data/local.js"
+    ></script>
+    <script
+      defer
+      src="js/app.js"
+    ></script>
+  </head>
+  <body data-page="compare">
+    <!-- 02. 品牌與共用導覽 -->
+    <header>
+      <div class="bar">
+        <a
+          class="logo"
+          href="index.html"
+        >
+          <i data-icon="radar"></i>
+          刮刮樂雷達
+        </a>
+        <nav>
+          <a href="index.html">首頁</a>
+          <a href="ranking.html">機率排行</a>
+          <a href="lottery.html">彩券圖鑑</a>
+          <a
+            href="compare.html"
+            aria-current="page"
+          >
+            彩券比較
+          </a>
+          <a href="fortune.html">幸運配對</a>
+          <a href="report.html">本月報告</a>
+        </nav>
+        <div class="tools">
+          <a
+            href="favorites.html"
+            aria-label="我的收藏"
+            title="我的收藏"
+          >
+            <i data-icon="heart"></i>
+          </a>
+          <button
+            id="theme"
+            aria-label="切換明暗主題"
+          ></button>
+          <button
+            id="menu"
+            aria-label="更多頁面"
+            aria-expanded="false"
+          >
+            <i data-icon="menu"></i>
+          </button>
+        </div>
+        <div
+          id="more"
+          hidden
+        >
+          <a href="index.html">首頁</a>
+          <a href="ranking.html">機率排行</a>
+          <a href="lottery.html">彩券圖鑑</a>
+          <a href="compare.html">彩券比較</a>
+          <a href="fortune.html">幸運配對</a>
+          <a href="report.html">本月報告</a>
+          <a href="calculator.html">機率試算</a>
+          <a href="history.html">歷史數據</a>
+          <a href="favorites.html">我的收藏</a>
+          <a href="about.html">關於雷達</a>
+        </div>
+      </div>
+    </header>
+    <main>
+      <!-- 03. 彩券比較，動態內容見 js/app.js 的 render() -->
+      <a
+        class="back"
+        href="index.html"
+      >
+        ← 首頁
+      </a>
+      <h1>彩券比較</h1>
+      <div id="controls"></div>
+      <section id="result"></section>
+    </main>
+    <!-- 05. 資料說明與頁尾 -->
+    <footer>
+      <div>
+        <span id="updated"></span>
+        　
+        <a href="about.html">資料來源與計算方式</a>
+      </div>
+      發行時機率，並非即時庫存預測。未滿 18 歲不得購買或兌領彩券，請理性娛樂。
+    </footer>
+    <div class="dock">
+      <a href="index.html">
+        <i data-icon="radar"></i>
+        首頁
+      </a>
+      <a href="ranking.html">
+        <i data-icon="chart"></i>
+        排行
+      </a>
+      <a href="lottery.html">
+        <i data-icon="grid"></i>
+        圖鑑
+      </a>
+      <a
+        href="compare.html"
+        aria-current="page"
+      >
+        <i data-icon="compare"></i>
+        比較
+      </a>
+      <a href="fortune.html">
+        <i data-icon="star"></i>
+        配對
+      </a>
+    </div>
+    <div
+      role="status"
+      id="toast"
+    ></div>
+  </body>
+</html>
