@@ -1,27 +1,21 @@
-name: 每日核對與每月存檔
+name: 每週核對台彩資料與月快照
 on:
   schedule:
-    - cron: '25 19 * * *'
+    - cron: '25 6 * * 1'
   push:
     branches: [main]
-    paths: ['scraper.js', '.github/workflows/scraper.yml']
+    paths: ['data/**', 'scraper.js', 'weekly.js', 'verify.js', '.github/workflows/scraper.yml']
   workflow_dispatch:
 permissions:
-  contents: write
-concurrency: lottery-update
+  contents: read
 jobs:
-  refresh:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - run: node scraper.js
-      - name: 保存已驗證的資料與月份快照
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          git diff --cached --quiet || (git commit -m "更新台彩發行資料與月報 [skip ci]" && git push)
+      - name: 檢查日期、發行張數、在售資料、獎金與月快照
+        run: node verify.js
