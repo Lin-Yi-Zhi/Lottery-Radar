@@ -2,6 +2,9 @@ name: 每日核對與每月存檔
 on:
   schedule:
     - cron: '25 19 * * *'
+  push:
+    branches: [main]
+    paths: ['scraper.js', '.github/workflows/scraper.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,10 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 24
       - run: node scraper.js
       - name: 保存已驗證的資料與月份快照
         run: |

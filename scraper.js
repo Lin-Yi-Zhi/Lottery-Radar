@@ -2,11 +2,26 @@
 const fs = require('node:fs');
 const api = 'https://api.taiwanlottery.com/TLCAPIWeB/';
 const get = async (path) => {
-  const res = await fetch(api + path, { signal: AbortSignal.timeout(30000) });
-  if (!res.ok) throw Error(path + ' ' + res.status);
-  const body = await res.json();
-  if (body.rtCode !== 0 || !body.content) throw Error(path + ' 回應格式錯誤');
-  return body.content;
+  // 暫時性錯誤才重試。拒絕存取時立即停止該來源。
+  for (let n = 1; n <= 3; n++) {
+    try {
+      const res = await fetch(api + path, {
+        signal: AbortSignal.timeout(30000),
+        headers: {
+          Accept: 'application/json',
+          'User-Agent': 'Lottery-Radar/1.1 (+https://github.com/Lin-Yi-Zhi/Lottery-Radar)',
+        },
+      });
+      if (!res.ok) throw Object.assign(Error(path + ' HTTP ' + res.status), { status: res.status });
+      const body = await res.json();
+      if (body.rtCode !== 0 || !body.content) throw Error(path + ' 回應格式錯誤');
+      return body.content;
+    } catch (e) {
+      if (n === 3 || (e.status && e.status < 500 && e.status !== 429)) throw e;
+      console.warn(path, n, e.message);
+      await new Promise((r) => setTimeout(r, n * 5000));
+    }
+  }
 };
 const file = 'data/lottery.json';
 const prior = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file)) : null;
@@ -46,7 +61,6 @@ function parse(html, g) {
 }
 // 03. 保留歷史資料，只有完整通過檢核才取代前次快照
 async function run() {
-  const list = (await get('Instant/List?ScratchName&Money&PageNum&PageSize')).scratchListInfos;
   const items = [];
   for (let i = 1; i <= 20; i++) {
     const r = await get(
@@ -59,8 +73,16 @@ async function run() {
     if (!r.resultList.length || i === 20) throw Error('資料不完整');
   }
   const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' });
+  let list;
+  try {
+    list = (await get('Instant/List?ScratchName&Money&PageNum&PageSize')).scratchListInfos;
+    if (!Array.isArray(list) || !list.length) throw Error('商品清單為空');
+  } catch (e) {
+    console.warn('::warning::' + e.message + '，依本次發行總表的上市與下市日期判定公告期。');
+    list = null;
+  }
   const games = items.map((x) => {
-    const found = list.find((t) => t.scratchId === x.scratchId);
+    const found = list?.find((t) => t.scratchId === x.scratchId);
     const g = {
       id: String(x.gameVol),
       uid: x.scratchId,
@@ -73,7 +95,9 @@ async function run() {
       end: x.downDate.slice(0, 10),
       deadline: x.exchangeLastDate.slice(0, 10),
       news: x.newsId,
-      listed: !!found,
+      listed: list
+        ? !!found
+        : x.listingDate.slice(0, 10) <= today && today < x.downDate.slice(0, 10),
       rate: Number(found?.oddsOfWinning) || null,
     };
     if (
@@ -89,9 +113,9 @@ async function run() {
     return g;
   });
   if (
-    !list.length ||
+    !items.length ||
     new Set(games.map((g) => g.id)).size !== games.length ||
-    games.length < (prior?.games.length || 1) ||
+    [...old.keys()].some((id) => !games.some((g) => g.id === id)) ||
     !games.some((g) => g.listed)
   )
     throw Error('清單有誤');
@@ -111,7 +135,9 @@ async function run() {
       g.prizes = parse(cache.get(g.news), g);
     }
   }
-  const text = JSON.stringify({ date: today, games });
+  if (games.some((g) => g.listed && !g.prizes))
+    throw Error('在售彩券缺少完整公告獎項，保留前次快照');
+  const text = JSON.stringify({ date: today, listingSource: list ? 'catalog' : 'dates', games });
   fs.mkdirSync('data/history', { recursive: true });
   fs.writeFileSync('data/history/' + today.slice(0, 7) + '.json', text);
   fs.writeFileSync(
